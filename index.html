@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>愿你......</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      overflow: hidden;
+      background: #efefef;
+    }
+
+    .typing {
+      width: 240px;
+      border-right: 2px solid #fff;
+      font-size: 30px;
+      white-space: nowrap;
+      overflow: hidden;
+      margin: 45vh auto;
+    }
+
+    .animation {
+      animation: typewriter 4s steps(8) 1s normal both,
+        cursorblink 0.5s steps(20) infinite normal;
+    }
+
+    @keyframes typewriter {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 240px;
+      }
+    }
+
+    @keyframes cursorblink {
+      from {
+        border-right-color: #fff;
+      }
+
+      to {
+        border-right-color: #000;
+      }
+    }
+
+    #box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    .boxPop {
+      display: inline-block;
+      box-shadow: 0 0 15px #666;
+      padding: 50px 60px 20px;
+      border-radius: 6px;
+      position: fixed;
+      overflow: hidden;
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .boxPop::after {
+      font-size: 13px;
+      height: 30px;
+      line-height: 32px;
+      text-indent: 10px;
+      content: "温馨提示";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      background: #fff;
+    }
+
+    .boxPop::before {
+      /* content: "- □ ×"; */
+      content: "― ▢ ╳";
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: 1;
+      padding: 2px 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <p class="typing animation">我想祝你。。。</p>
+  <div id="box"></div>
+
+  <script>
+    const arr = ["生日快乐，常开心", "愿你事事顺", "喜乐常伴", "超顺遂", "每一天都闪光",
+      "超棒", "平安喜乐满", "愿你常欢笑", "快乐不停歇", "好运常围绕",
+      "超酷", "顺遂又自在", "超幸福", "喜乐皆翻倍", "无忧无虑",
+      "美好都如约", "天天都开心", "好运天天来", "日日有朝气", "万事皆顺意",
+      "日子如星光璀璨", "好运接踵而来", "笑容常在脸庞", "顺遂伴你左右", "快乐常驻心间",
+      "万事皆得圆满", "福气满溢生活", "日日皆有小确幸", "前路铺满繁花", "喜乐永不停歇",
+      "平安围绕身旁", "如意装满日常", "活力点亮每天", "温馨铺满四季", "好运与你相拥",
+      "喜悦填满时光", "顺遂贯穿年年", "开心永不打烊", "美好如期而至", "幸福触手可及"];
+    const color = ["#FFE6CC", "#CCE5FF", "#D4EDDA", "#FFF3CD", "#E8D1E8", "#D1E7DD", "#F8D7DA", "#D6E4FF", "#FFF8E1", "#E0F2F1", "#FFEBEE", "#E6F7F0", "#FFF0F0", "#FFF5E6", "#E8F5E9"];
+
+    const box = document.querySelector("#box");
+    function addBox(text, position) {
+      let dom = document.createElement('div');
+      dom.className = "boxPop";
+      dom.textContent = text;
+      dom.style.backgroundColor = color[Math.floor(Math.random() * (color.length - 1))];
+      dom.style.top = position.y + 'px';
+      dom.style.left = position.x + 'px';
+      box.appendChild(dom);
+    }
+
+
+    window.addEventListener('load', function () {
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = document.documentElement.clientHeight;
+      const usedPositions = [];
+      function getRandomPosition() {
+        const boxWidth = 200;
+        const boxHeight = 100;
+        let x, y;
+        let isDuplicate;
+        do {
+          x = Math.floor(Math.random() * (viewportWidth - boxWidth));
+          y = Math.floor(Math.random() * (viewportHeight - boxHeight));
+
+          isDuplicate = usedPositions.some(pos =>
+            Math.abs(pos.x - x) < boxWidth / 2 && Math.abs(pos.y - y) < boxHeight / 2
+          );
+        } while (isDuplicate);
+
+        const newPosition = { x, y };
+        usedPositions.push(newPosition);
+        return newPosition;
+      }
+      setTimeout(() => {
+        document.querySelector('.typing').remove();
+        let sum = 0;
+        let intervalId = setInterval(() => {
+          sum > 100 ? clearInterval(intervalId) : sum += 1;
+          addBox(arr[Math.floor(Math.random() * (arr.length - 1))], getRandomPosition());
+        }, 500);
+      }, 5000);
+
+
+    })
+  </script>
+</body>
+
+</html>
